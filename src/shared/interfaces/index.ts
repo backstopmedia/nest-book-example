@@ -1,1 +1,1 @@
-export * from './IDataBaseConfig'
+export * from './IDataBaseConfig';
