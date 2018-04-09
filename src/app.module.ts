@@ -2,8 +2,8 @@ import {Module, NestModule, RequestMethod} from '@nestjs/common';
 import { DatabaseModule } from './modules/database/database.module';
 import { UserModule } from './modules/user/user.module';
 import { AuthenticationModule } from './modules/authentication/authentication.module';
-import * as passport from 'passport';
-import {MiddlewaresConsumer} from '@nestjs/common/interfaces/middlewares';
+import { MiddlewaresConsumer } from '@nestjs/common/interfaces/middlewares';
+import { AuthenticationMiddleware } from './modules/authentication/middlewares/authentication.middleware';
 
 @Module({
     imports: [
@@ -17,7 +17,7 @@ import {MiddlewaresConsumer} from '@nestjs/common/interfaces/middlewares';
 export class AppModule implements NestModule {
     public configure(consumer: MiddlewaresConsumer) {
         consumer
-            .apply(passport.authenticate('jwt', { session: false }))
+            .apply(AuthenticationMiddleware)
             .forRoutes(
                 { path: '/users', method: RequestMethod.GET },
                 { path: '/users/:id', method: RequestMethod.GET },
