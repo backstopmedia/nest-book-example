@@ -24,19 +24,19 @@ export class User extends Model<User> {
     public id: number;
 
     @Column({
-        type: DataType.CHAR(30),
+        type: DataType.STRING,
         allowNull: false,
     })
     public firstName: string;
 
     @Column({
-        type: DataType.CHAR(30),
+        type: DataType.STRING,
         allowNull: false,
     })
     public lastName: string;
 
     @Column({
-        type: DataType.CHAR(100),
+        type: DataType.STRING,
         allowNull: false,
         validate: {
             isEmail: true,
@@ -58,7 +58,7 @@ export class User extends Model<User> {
     })
     public password: string;
 
-    @Column({ type: DataType.DATE })
+    @Column({ type: DataType.DATEONLY })
     public birthday: Date;
 
     @CreatedAt

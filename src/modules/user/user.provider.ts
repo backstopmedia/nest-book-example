@@ -1,6 +1,6 @@
 import { User } from './user.entity';
 
-export const usersProvider = {
-    provide: 'UsersRepository',
+export const userProvider = {
+    provide: 'UserRepository',
     useValue: User,
 };

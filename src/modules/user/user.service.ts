@@ -4,24 +4,24 @@ import { User } from './user.entity';
 
 @Component()
 export class UserService implements IUserService {
-    constructor(@Inject('UsersRepository') private readonly usersRepository: typeof User,
+    constructor(@Inject('UserRepository') private readonly UserRepository: typeof User,
                 @Inject('SequelizeInstance') private readonly sequelizeInstance) { }
 
-    public async findAll(): Promise<Array<User>> {
-        return await this.usersRepository.findAll<User>();
+    public async findAll(options?: object): Promise<Array<User>> {
+        return await this.UserRepository.findAll<User>(options);
     }
 
-    public async findOne(options: object): Promise<User | null> {
-        return await this.usersRepository.findOne<User>(options);
+    public async findOne(options?: object): Promise<User | null> {
+        return await this.UserRepository.findOne<User>(options);
     }
 
     public async findById(id: number): Promise<User | null> {
-        return await this.usersRepository.findById<User>(id);
+        return await this.UserRepository.findById<User>(id);
     }
 
     public async create(user: IUser): Promise<User> {
         return await this.sequelizeInstance.transaction(async transaction => {
-            return await this.usersRepository.create<User>(user, {
+            return await this.UserRepository.create<User>(user, {
                 returning: true,
                 transaction,
             });
@@ -30,7 +30,7 @@ export class UserService implements IUserService {
 
     public async update(id: number, newValue: IUser): Promise<User | null> {
         return await this.sequelizeInstance.transaction(async transaction => {
-            let user = await this.usersRepository.findById<User>(id, { transaction });
+            let user = await this.UserRepository.findById<User>(id, { transaction });
             if (!user) throw new Error('The user was not found.');
 
             user = this._assign(user, newValue);
@@ -43,7 +43,7 @@ export class UserService implements IUserService {
 
     public async delete(id: number): Promise<void> {
         return await this.sequelizeInstance.transaction(async transaction => {
-            return await this.usersRepository.destroy({
+            return await this.UserRepository.destroy({
                 where: { id },
                 transaction,
             });
@@ -58,8 +58,9 @@ export class UserService implements IUserService {
      * @return {User}
      * @private
      */
-    private _assign(user: IUser, newValue: IUser): User {
-        for (const key of Object.keys(user)) {
+    private _assign(user: User, newValue: IUser): User {
+        for (const key of Object.keys(user.dataValues)) {
+            if (!newValue[key]) continue;
             if (user[key] !== newValue[key]) user[key] = newValue[key];
         }
 
