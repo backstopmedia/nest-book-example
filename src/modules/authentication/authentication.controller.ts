@@ -27,7 +27,7 @@ export class AuthenticationController {
             return res.status(HttpStatus.NOT_FOUND).send('No user found with this email and password.');
         }
 
-        const token = await this.authenticationService.createToken(user.email);
-        return res.json(token);
+        const result = this.authenticationService.createToken(user.email);
+        return res.json(result);
     }
 }

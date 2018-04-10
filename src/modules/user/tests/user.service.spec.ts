@@ -25,18 +25,22 @@ describe('UserService', () => {
         await sequelizeInstance.sync();
 
         userService = module.get<UserService>(UserService);
-        fakeUsers = utilities.generateFakeUsers();
+        fakeUsers = utilities.generateFakeUsers()
+            .map(user => {
+                user.password = crypto.createHmac('sha256', user.password).digest('hex');
+                return user;
+            });
     });
 
     it('should create a new user', async () => {
-        const user = await userService.create(fakeUsers[0]);
+        const user = await userService.create(Object.assign({}, fakeUsers[0], { password: 'dqzwfesgxrdhtfyjdg' }));
 
         expect(user).not.toBeNull();
         expect(user.email).toBe(fakeUsers[0].email);
         expect(user.firstName).toBe(fakeUsers[0].firstName);
         expect(user.lastName).toBe(fakeUsers[0].lastName);
         expect(user.birthday).toEqual(fakeUsers[0].birthday);
-        expect(user.password).toBe(crypto.createHmac('sha256', fakeUsers[0].password).digest('hex'));
+        expect(user.password).toBe(fakeUsers[0].password);
     });
 
     it('should find all users', async () => {

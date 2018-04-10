@@ -1,13 +1,12 @@
 import * as jwt from 'jsonwebtoken';
 import { Component } from '@nestjs/common';
 import { UserService } from '../user/user.service';
-import * as crypto from 'crypto';
 
 @Component()
 export class AuthenticationService {
     constructor(private readonly userService: UserService) { }
 
-    async createToken(email: string, ttl?: number) {
+    createToken(email: string, ttl?: number) {
         const expiresIn = ttl || 60 * 60;
         const secretOrKey = 'secret';
         const user = { email };

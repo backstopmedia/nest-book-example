@@ -11,7 +11,8 @@ import {AuthenticationMiddleware} from './middlewares/authentication.middleware'
     components: [
         AuthenticationService,
         AuthenticationMiddleware,
-        JwtStrategy],
+        JwtStrategy
+    ],
     exports: [
         JwtStrategy,
         AuthenticationMiddleware
