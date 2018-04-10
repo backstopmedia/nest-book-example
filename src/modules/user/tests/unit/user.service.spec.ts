@@ -1,11 +1,11 @@
 import { Test } from '@nestjs/testing';
-import * as utilities from './utilities';
+import * as utilities from '../utilities';
 import * as crypto from 'crypto';
 import moment from 'moment';
-import { databaseProvider } from '../../database/database.provider';
-import { UserService } from '../user.service';
-import { userProvider } from '../user.provider';
-import { IUser } from '../interfaces';
+import { databaseProvider } from '../../../database/database.provider';
+import { UserService } from '../../user.service';
+import { userProvider } from '../../user.provider';
+import { IUser } from '../../interfaces/index';
 
 describe('UserService', () => {
     let sequelizeInstance: any;

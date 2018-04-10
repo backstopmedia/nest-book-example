@@ -1,10 +1,10 @@
 import { Test } from '@nestjs/testing';
 import express from 'express';
 import request from 'supertest';
-import { UserModule } from '../../user/user.module';
-import { UserService } from '../../user/user.service';
-import { AuthenticationController } from '../authentication.controller';
-import { AuthenticationService } from '../authentication.service';
+import { UserModule } from '../../../user/user.module';
+import { UserService } from '../../../user/user.service';
+import { AuthenticationController } from '../../authentication.controller';
+import { AuthenticationService } from '../../authentication.service';
 
 describe('UserController', () => {
     const server = express();

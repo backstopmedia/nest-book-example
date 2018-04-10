@@ -1,7 +1,7 @@
 import { Test  } from '@nestjs/testing';
-import { AuthenticationService } from '../authentication.service';
-import { UserModule } from '../../user/user.module';
-import { UserService } from '../../user/user.service';
+import { AuthenticationService } from '../../authentication.service';
+import { UserModule } from '../../../user/user.module';
+import { UserService } from '../../../user/user.service';
 
 describe('AuthenticationService', () => {
     let authenticationService: AuthenticationService;

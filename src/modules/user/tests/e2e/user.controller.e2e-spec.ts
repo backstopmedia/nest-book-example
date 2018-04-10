@@ -1,11 +1,11 @@
 import { Test } from '@nestjs/testing';
 import express from 'express';
 import request from 'supertest';
-import * as utilities from './utilities';
-import { DatabaseModule } from '../../database/database.module';
-import { UserService } from '../user.service';
-import { UserController } from '../user.controller';
-import { userProvider } from '../user.provider';
+import * as utilities from '../utilities';
+import { DatabaseModule } from '../../../database/database.module';
+import { UserService } from '../../user.service';
+import { UserController } from '../../user.controller';
+import { userProvider } from '../../user.provider';
 
 describe('UserController', () => {
     const server = express();
@@ -36,6 +36,13 @@ describe('UserController', () => {
             .get('/users')
             .expect(200)
             .expect(userService.findAll())
+    });
+
+    it('should return one user', async () => {
+        return request(server)
+            .get('/users/1')
+            .expect(200)
+            .expect(userService.findById())
     });
 
     it('should create a user', async () => {
