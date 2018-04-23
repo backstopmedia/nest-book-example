@@ -1,5 +1,5 @@
 export interface IEntry {
     title: string;
-    body: string;
+    content: string;
     userId: number;
 }
