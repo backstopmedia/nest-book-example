@@ -11,14 +11,18 @@ import {
     ForeignKey,
     AutoIncrement,
     BelongsTo,
-    DefaultScope
+    DefaultScope,
+    HasMany
 } from 'sequelize-typescript';
 import { IDefineOptions } from 'sequelize-typescript/lib/interfaces/IDefineOptions';
 import { User } from '../user/user.entity';
+import { Comment } from '../comment/comment.entity';
 
 const tableOptions: IDefineOptions = { timestamp: true, tableName: 'entries' } as IDefineOptions;
 
-@DefaultScope({ include: [() => User] })
+@DefaultScope({
+    include: [() => Comment]
+})
 @Table(tableOptions)
 export class Entry extends Model<Entry> {
     @PrimaryKey
@@ -53,6 +57,9 @@ export class Entry extends Model<Entry> {
 
     @DeletedAt
     public deletedAt: Date;
+
+    @HasMany(() => Comment)
+    public comments: Comment[];
 
     @BelongsTo(() => User)
     public user: User;
