@@ -1,7 +1,7 @@
 import { AuthenticationMiddleware } from './shared/middlewares/authentication.middleware';
 import { AuthenticationModule } from './modules/authentication/authentication.module';
 import { CommentController } from './modules/comment/comment.controller';
-import { CommentGatewayModule } from './modules/gateways/comment/comment.gateway.module';
+import { CommentGatewayModule } from './gateways/comment/comment.gateway.module';
 import { CommentModule } from './modules/comment/comment.module';
 import { DatabaseModule } from './modules/database/database.module';
 import { EntryController } from './modules/entry/entry.controller';

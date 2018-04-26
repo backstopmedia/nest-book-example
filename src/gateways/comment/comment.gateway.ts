@@ -1,5 +1,5 @@
-import { AuthenticationGatewayMiddleware } from '../../../shared/middlewares/authentication.gateway.middleware';
-import { CommentService } from '../../comment/comment.service';
+import { AuthenticationGatewayMiddleware } from '../../shared/middlewares/authentication.gateway.middleware';
+import { CommentService } from '../../modules/comment/comment.service';
 import { SubscribeMessage, WebSocketGateway, WebSocketServer, WsException, WsResponse } from '@nestjs/websockets';
 
 @WebSocketGateway({
