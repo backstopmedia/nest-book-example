@@ -9,6 +9,7 @@ import { EntryModule } from './modules/entry/entry.module';
 import { MiddlewaresConsumer } from '@nestjs/common/interfaces/middlewares';
 import { Module, NestModule, RequestMethod } from '@nestjs/common';
 import { strategy } from './shared/config/passportStrategy.config';
+import { UserGatewayModule } from './gateways/user/user.gateway.module';
 import { UserModule } from './modules/user/user.module';
 
 @Module({
@@ -18,6 +19,7 @@ import { UserModule } from './modules/user/user.module';
         UserModule,
         EntryModule,
         CommentModule,
+        UserGatewayModule,
         CommentGatewayModule
     ],
     controllers: [],
