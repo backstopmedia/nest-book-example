@@ -1,6 +1,5 @@
 import { AuthenticationGatewayMiddleware } from '../../shared/middlewares/authentication.gateway.middleware';
 import { SubscribeMessage, WebSocketGateway, WebSocketServer, WsException, WsResponse } from '@nestjs/websockets';
-import { UserService } from '../../modules/user/user.service';
 
 @WebSocketGateway({
     middlewares: [AuthenticationGatewayMiddleware]
