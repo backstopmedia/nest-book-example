@@ -1,17 +1,17 @@
-import { AuthenticationMiddleware } from './shared/middlewares/authentication.middleware';
-import { AuthenticationModule } from './modules/authentication/authentication.module';
-import { CommentController } from './modules/comment/comment.controller';
-import { CommentGatewayModule } from './gateways/comment/comment.gateway.module';
-import { CommentModule } from './modules/comment/comment.module';
-import { DatabaseModule } from './modules/database/database.module';
-import { EntryController } from './modules/entry/entry.controller';
-import { EntryModule } from './modules/entry/entry.module';
+
 import { MiddlewaresConsumer } from '@nestjs/common/interfaces/middlewares';
 import { Module, NestModule, RequestMethod } from '@nestjs/common';
-import { strategy } from './shared/config/passportStrategy.config';
-import { UserGatewayModule } from './gateways/user/user.gateway.module';
-import { UserModule } from './modules/user/user.module';
-
+import { DatabaseModule } from './app/modules/database/database.module';
+import { AuthenticationModule } from './app/modules/authentication/authentication.module';
+import { UserModule } from './app/modules/user/user.module';
+import { EntryModule } from './app/modules/entry/entry.module';
+import { CommentModule } from './app/modules/comment/comment.module';
+import { UserGatewayModule } from './app/gateways/user/user.gateway.module';
+import { CommentGatewayModule } from './app/gateways/comment/comment.gateway.module';
+import { AuthenticationMiddleware } from './app/shared/middlewares/authentication.middleware';
+import { strategy } from './app/shared';
+import { EntryController } from './app/modules/entry/entry.controller';
+import { CommentController } from './app/modules/comment/comment.controller';
 @Module({
     imports: [
         DatabaseModule,
