@@ -1,6 +1,6 @@
 import { Test } from '@nestjs/testing';
-import express from 'express';
-import request from 'supertest';
+import * as express from 'express';
+import * as request from 'supertest';
 import { UserModule } from '../../../user/user.module';
 import { UserService } from '../../../user/user.service';
 import { AuthenticationController } from '../../authentication.controller';

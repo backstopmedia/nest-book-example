@@ -1,5 +1,5 @@
 import * as _ from 'lodash';
-import moment from 'moment';
+import * as moment from 'moment';
 
 export function generateFakeUsers(count: number = 1) {
     return _.range(0, count).map(i => ({

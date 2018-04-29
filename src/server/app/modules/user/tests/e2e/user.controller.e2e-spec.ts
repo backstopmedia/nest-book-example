@@ -1,6 +1,6 @@
 import { Test } from '@nestjs/testing';
-import express from 'express';
-import request from 'supertest';
+import * as express from 'express';
+import * as request from 'supertest';
 import * as utilities from '../utilities';
 import { DatabaseModule } from '../../../database/database.module';
 import { UserService } from '../../user.service';

@@ -15,7 +15,7 @@
     "target": "es5",
     "types": [
       "node",
-      "jasmine"
+      "jest"
     ],
     "typeRoots": [
       "node_modules/@types"

@@ -1,5 +1,5 @@
 import * as utilities from '../utilities';
-import moment from 'moment';
+import * as moment from 'moment';
 import { commentProvider } from '../../comment.provider';
 import { CommentService } from '../../comment.service';
 import { databaseProvider } from '../../../database/database.provider';
