@@ -1,6 +1,6 @@
 import 'ts-helpers';
 
-import {AngularCompilerPlugin} from '@ngtools/webpack';
+// import {AngularCompilerPlugin} from '@ngtools/webpack';
 import * as path from 'path';
 import * as webpack from 'webpack';
 
@@ -23,28 +23,29 @@ const webpackConfig: webpack.Configuration = {
   output: { path: root('dist/server'), pathinfo: true, filename: 'server.js' },
   stats: { warnings: false }, // suppress Angular warning
   module: {
-    rules: [
-      {
-        test: /(?:\.ngfactory\.js|\.ngstyle\.js|\.ts)$/,
-        loader: '@ngtools/webpack'
-      },
-      { test: /\.html$/, use: ['raw-loader'] },
-      {
-        test: /\.(png|jpe?g|gif|svg|woff|woff2|ttf|eot|ico)$/,
-        loader: 'file?name=assets/[name].[hash].[ext]'
-      },
-      { test: /\.css$/, use: ['to-string-loader', 'css-loader'] },
-      { test: /\.scss$/, use: ['raw-loader', 'sass-loader'] },
-      { test: /\.node$/, use: 'node-loader' }
-    ],
-    noParse: [/dtrace-provider.js$/],
+    rules: [{ test: /\.ts$/, loader: 'ts-loader' }]
+    // rules: [
+    //   {
+    //     test: /(?:\.ngfactory\.js|\.ngstyle\.js|\.ts)$/,
+    //     loader: '@ngtools/webpack'
+    //   },
+    //   { test: /\.html$/, use: ['raw-loader'] },
+    //   {
+    //     test: /\.(png|jpe?g|gif|svg|woff|woff2|ttf|eot|ico)$/,
+    //     loader: 'file?name=assets/[name].[hash].[ext]'
+    //   },
+    //   { test: /\.css$/, use: ['to-string-loader', 'css-loader'] },
+    //   { test: /\.scss$/, use: ['raw-loader', 'sass-loader'] },
+    //   { test: /\.node$/, use: 'node-loader' }
+    // ],
+    // noParse: [/dtrace-provider.js$/],
   },
   plugins: [
-    new AngularCompilerPlugin({
-      tsConfigPath: root('webpack.server.tsconfig.json'),
-      entryModule: root('src/browser/app/app.server.module#AppServerModule'),
-      sourceMap: false
-    }),
+    // new AngularCompilerPlugin({
+    //   tsConfigPath: root('webpack.server.tsconfig.json'),
+    //   entryModule: root('src/browser/app/app.server.module#AppServerModule'),
+    //   sourceMap: false
+    // }),
     new webpack.ContextReplacementPlugin(/(.+)?angular(\\|\/)core(.+)?/, root('src')),
     new webpack.ContextReplacementPlugin(/(.+)?nestjs(\\|\/)core(.+)?/, root('src')),
     new webpack.ContextReplacementPlugin(/socket\.io(.+)?/, root('src')),
