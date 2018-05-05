@@ -23,11 +23,9 @@ function root(sub: string): string {
 }
 
 async function bootstrap(apiServer) {
-  // const app = await NestFactory.create(AppModule);
-
   const app = express();
-  // Our Universal express-engine (found @ https://github.com/angular/universal/tree/master/modules/express-engine)
 
+  // Our Universal express-engine (found @ https://github.com/angular/universal/tree/master/modules/express-engine)
   app.engine(
       'html',
       ngExpressEngine(
