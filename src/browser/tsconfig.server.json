@@ -20,10 +20,6 @@
   // Add "angularCompilerOptions" with the AppServerModule you wrote
   // set as the "entryModule".
   "angularCompilerOptions": {
-    "entryModule": "app/app.module#AppModule"
-  },
-  "include": [
-    "../server/main.server.ts",
-    "main.server.ts"
-  ]
+    "entryModule": "app/app.server.module#AppServerModule"
+  }
 }
