@@ -8,14 +8,11 @@ export class CleanUserInterceptor implements NestInterceptor {
         context: ExecutionContext,
         stream$: Observable<any>
     ): Observable<any> {
+        const clean = user => ({ ...user, password: undefined });
+
         return stream$.pipe(
-            map(user => JSON.parse(JSON.stringify(user))),
-            map(user => {
-                return {
-                    ...user,
-                    password: undefined
-                };
-            })
+            map(data => JSON.parse(JSON.stringify(data))),
+            map(data => (Array.isArray(data) ? data.map(clean) : clean(data)))
         );
     }
 }

@@ -7,7 +7,7 @@ volumes:
 
 services:
   db:
-    image: postgres
+    image: postgres:13
     restart: always
     ports:
       - "30000:5432"
@@ -23,12 +23,12 @@ services:
   #     ports:
   #       - "30001:6379"
   rabbitmq:
-    image: rabbitmq
+    image: rabbitmq:4-management
     ports:
       - "25672:5672"
       - "15672:15672"
     volumes:
-      - rabbitmq_data:/bitnami
+      - rabbitmq_data:/var/lib/rabbitmq
   api:
     build:
       context: .
@@ -51,7 +51,7 @@ services:
       POSTGRES_PORT: 5432
       PORT: 3000
       # REDIS_URL: redis://redis:6379
-      AMQP_URL: amqp://guest:guest@rabbitmq:5672
+      AMQP_URL: "amqp://guest:guest@rabbitmq:5672?frameMax=8192"
     ports:
       - "3000:3000"
     volumes:

@@ -29,8 +29,8 @@ export class RabbitMQTransportClient extends ClientProxy {
                 this.channel = await this.server.createChannel();
 
                 const { sub, pub } = this.getQueues();
-                await this.channel.assertQueue(sub, { durable: false });
-                await this.channel.assertQueue(pub, { durable: false });
+                await this.channel.assertQueue(sub, { durable: true });
+                await this.channel.assertQueue(pub, { durable: true });
 
                 this.responsesSubject = new Subject();
                 this.channel.consume(

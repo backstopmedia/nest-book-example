@@ -47,16 +47,24 @@ export class RabbitMQTransportServer extends Server
             });
         }
 
-        const response$ = this.transformToObservable(
-            await handler(packet.data)
-        ) as Observable<any>;
-        response$ &&
-            this.send(response$, data =>
-                this.sendMessage({
-                    id: packet.id,
-                    ...data
-                })
-            );
+        try {
+            const response$ = this.transformToObservable(
+                await handler(packet.data)
+            ) as Observable<any>;
+            response$ &&
+                this.send(response$, data =>
+                    this.sendMessage({
+                        id: packet.id,
+                        ...data
+                    })
+                );
+        } catch (error) {
+            this.sendMessage({
+                id: packet.id,
+                err: error.message || error,
+                isDisposed: true
+            });
+        }
     }
 
     private sendMessage(packet: WritePacket & PacketId) {
@@ -67,7 +75,7 @@ export class RabbitMQTransportServer extends Server
     private async init() {
         this.server = await amqp.connect(this.url);
         this.channel = await this.server.createChannel();
-        this.channel.assertQueue(`${this.queue}_sub`, { durable: false });
-        this.channel.assertQueue(`${this.queue}_pub`, { durable: false });
+        this.channel.assertQueue(`${this.queue}_sub`, { durable: true });
+        this.channel.assertQueue(`${this.queue}_pub`, { durable: true });
     }
 }
