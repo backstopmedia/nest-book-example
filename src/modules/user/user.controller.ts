@@ -32,7 +32,6 @@ export class UserController {
     ) {}
 
     @Get('users')
-    @UseGuards(CheckLoggedInUserGuard)
     @ApiBearerAuth()
     public async index(@Res() res) {
         this.client.send({ cmd: 'users.index' }, {}).subscribe({
@@ -46,7 +45,7 @@ export class UserController {
     }
 
     @MessagePattern({ cmd: 'users.index' })
-    @UseGuards(CheckLoggedInUserGuard)
+    @UseInterceptors(CleanUserInterceptor)
     public async rpcIndex() {
         const users = await this.userService.findAll();
         return users;
